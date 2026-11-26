@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Changed
+
+- Fixed vulnerable dependencies: `ws` updated to 8.23.1 (GHSA-37g9-w4hg-h9qr), dev dependencies `brace-expansion`, `minimatch`, `source-map-js`, `cross-spawn`
+- Pinned dependency ranges to the tested major versions (no more open-ended `>=` ranges)
+- Minimum Node.js version raised to 14 (required by `https-proxy-agent` 7)
+
 ## [1.0.12] - 2026-09-07
 
 ### Changed

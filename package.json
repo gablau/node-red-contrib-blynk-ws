@@ -23,19 +23,19 @@
   },
   "homepage": "https://github.com/gablau/node-red-contrib-blynk-ws",
   "dependencies": {
-    "compare-versions": "^5.x.x",
-    "https-proxy-agent": ">=5.0.0",
-    "secure-random-string": ">=1.1.x",
+    "compare-versions": "^5.0.3",
+    "https-proxy-agent": "^7.0.6",
+    "secure-random-string": "^1.1.4",
     "utf8": "^3.0.0",
-    "ws": ">=8.21.x"
+    "ws": "^8.23.1"
   },
   "devDependencies": {
-    "@eslint/js": "^10.x.x",
-    "@eslint/json": "^2.x.x",
-    "@html-eslint/eslint-plugin": "^0.65.x",
-    "@html-eslint/parser": "^0.65.x",
-    "eslint": "^10.x.x",
-    "globals": "^17.x.x"
+    "@eslint/js": "^10.0.1",
+    "@eslint/json": "^2.1.0",
+    "@html-eslint/eslint-plugin": "^0.65.0",
+    "@html-eslint/parser": "^0.65.0",
+    "eslint": "^10.15.0",
+    "globals": "^17.12.0"
   },
   "node-red": {
     "version": ">=2.0.0",
@@ -58,6 +58,6 @@
     }
   },
   "engines": {
-    "node": ">=12.22.12"
+    "node": ">=14"
   }
 }
