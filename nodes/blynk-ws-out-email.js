@@ -9,35 +9,35 @@ module.exports = (RED) => {
     if (this.blynkClient) {
       this.blynkClient.registerGenericNode(this, 'email');
 
-      this.blynkClient.on('opened', (n) => {
+      this.blynkClient.subscribe(node, 'opened', (n) => {
         node.status({
           fill: 'yellow',
           shape: 'dot',
           text: RED._('blynk-ws-out-email.status.connecting') + n,
         });
       });
-      this.blynkClient.on('connected', (n) => {
+      this.blynkClient.subscribe(node, 'connected', (n) => {
         node.status({
           fill: 'green',
           shape: 'dot',
           text: RED._('blynk-ws-out-email.status.connected') + n,
         });
       });
-      this.blynkClient.on('error', () => {
+      this.blynkClient.subscribe(node, 'error', () => {
         node.status({
           fill: 'red',
           shape: 'ring',
           text: 'blynk-ws-out-email.status.error',
         });
       });
-      this.blynkClient.on('closed', () => {
+      this.blynkClient.subscribe(node, 'closed', () => {
         node.status({
           fill: 'red',
           shape: 'ring',
           text: 'blynk-ws-out-email.status.disconnected',
         });
       });
-      this.blynkClient.on('disabled', () => {
+      this.blynkClient.subscribe(node, 'disabled', () => {
         node.status({
           fill: 'red',
           shape: 'dot',

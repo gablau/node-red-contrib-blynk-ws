@@ -13,14 +13,14 @@ module.exports = (RED) => {
       // this.log("Register notify node - on client: " + this.blynkClient.name);
       this.blynkClient.registerGenericNode(this, 'notify');
 
-      this.blynkClient.on('opened', (n) => {
+      this.blynkClient.subscribe(node, 'opened', (n) => {
         node.status({
           fill: 'yellow',
           shape: 'dot',
           text: RED._('blynk-ws-out-notify.status.connecting') + n,
         });
       });
-      this.blynkClient.on('connected', () => {
+      this.blynkClient.subscribe(node, 'connected', () => {
         let queuestr = '';
         if (node.queue) {
           queuestr = ' - queue: 0';
@@ -31,21 +31,21 @@ module.exports = (RED) => {
           text: RED._('blynk-ws-out-notify.status.connected') + queuestr,
         });
       });
-      this.blynkClient.on('error', () => {
+      this.blynkClient.subscribe(node, 'error', () => {
         node.status({
           fill: 'red',
           shape: 'ring',
           text: 'blynk-ws-out-notify.status.error',
         });
       });
-      this.blynkClient.on('closed', () => {
+      this.blynkClient.subscribe(node, 'closed', () => {
         node.status({
           fill: 'red',
           shape: 'ring',
           text: 'blynk-ws-out-notify.status.disconnected',
         });
       });
-      this.blynkClient.on('disabled', () => {
+      this.blynkClient.subscribe(node, 'disabled', () => {
         node.status({
           fill: 'red',
           shape: 'dot',

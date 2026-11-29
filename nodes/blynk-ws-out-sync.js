@@ -12,35 +12,35 @@ module.exports = (RED) => {
 
     this.blynkClient = RED.nodes.getNode(this.client);
     if (this.blynkClient) {
-      this.blynkClient.on('opened', (n) => {
+      this.blynkClient.subscribe(node, 'opened', (n) => {
         node.status({
           fill: 'yellow',
           shape: 'dot',
           text: RED._('blynk-ws-out-sync.status.connecting') + n,
         });
       });
-      this.blynkClient.on('connected', () => {
+      this.blynkClient.subscribe(node, 'connected', () => {
         node.status({
           fill: 'green',
           shape: 'dot',
           text: node.connected_label,
         });
       });
-      this.blynkClient.on('error', () => {
+      this.blynkClient.subscribe(node, 'error', () => {
         node.status({
           fill: 'red',
           shape: 'ring',
           text: 'blynk-ws-out-sync.status.error',
         });
       });
-      this.blynkClient.on('closed', () => {
+      this.blynkClient.subscribe(node, 'closed', () => {
         node.status({
           fill: 'red',
           shape: 'ring',
           text: 'blynk-ws-out-sync.status.disconnected',
         });
       });
-      this.blynkClient.on('disabled', () => {
+      this.blynkClient.subscribe(node, 'disabled', () => {
         node.status({
           fill: 'red',
           shape: 'dot',

@@ -14,35 +14,35 @@ module.exports = (RED) => {
       if (this.pinmode == 1) this.connected_label = RED._('blynk-ws-out-set-property.status.connected-dynamic'); // eslint-disable-line max-len
       else this.connected_label = RED._('blynk-ws-out-set-property.status.connected-fixed') + this.pin;
 
-      this.blynkClient.on('opened', (n) => {
+      this.blynkClient.subscribe(node, 'opened', (n) => {
         node.status({
           fill: 'yellow',
           shape: 'dot',
           text: RED._('blynk-ws-out-set-property.status.connecting') + n,
         });
       });
-      this.blynkClient.on('connected', () => {
+      this.blynkClient.subscribe(node, 'connected', () => {
         node.status({
           fill: 'green',
           shape: 'dot',
           text: node.connected_label,
         });
       });
-      this.blynkClient.on('error', () => {
+      this.blynkClient.subscribe(node, 'error', () => {
         node.status({
           fill: 'red',
           shape: 'ring',
           text: 'blynk-ws-out-set-property.status.error',
         });
       });
-      this.blynkClient.on('closed', () => {
+      this.blynkClient.subscribe(node, 'closed', () => {
         node.status({
           fill: 'red',
           shape: 'ring',
           text: 'blynk-ws-out-set-property.status.disconnected',
         });
       });
-      this.blynkClient.on('disabled', () => {
+      this.blynkClient.subscribe(node, 'disabled', () => {
         node.status({
           fill: 'red',
           shape: 'dot',

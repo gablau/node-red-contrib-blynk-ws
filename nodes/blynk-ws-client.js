@@ -71,7 +71,9 @@ module.exports = (RED) => {
     this.lastActivityOut = 0;
     this.lastHeartBeat = 0;
 
-    this.setMaxListeners(100);
+    // every child node adds one listener per event (removed on close via subscribe()),
+    // so the count grows with the number of nodes using this client: no fixed limit
+    this.setMaxListeners(0);
 
     this.pinger = setInterval(() => {
       // only ping if connected and working
@@ -274,6 +276,22 @@ module.exports = (RED) => {
         inputNodes.splice(i, 1);
       }
     });
+  };
+
+  /* Add a client event listener on behalf of a child node.
+     Listeners are removed automatically when the child node is closed
+     (redeploy / removal), so they don't pile up on the client. */
+  BlynkClientNode.prototype.subscribe = function subscribe(owner, event, listener) {
+    const client = this;
+    if (!owner.blynkListeners) {
+      owner.blynkListeners = [];
+      owner.on('close', () => {
+        owner.blynkListeners.forEach(([ev, fn]) => client.removeListener(ev, fn));
+        owner.blynkListeners = [];
+      });
+    }
+    owner.blynkListeners.push([event, listener]);
+    client.on(event, listener);
   };
 
   BlynkClientNode.prototype.registerGenericNode = function registerGenericNode(handler, name) {

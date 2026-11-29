@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Pinned dependency ranges to the tested major versions (no more open-ended `>=` ranges)
 - Minimum Node.js version raised to 14 (required by `https-proxy-agent` 7)
 
+### Fixed
+
+- `MaxListenersExceededWarning` / memory leak on the client node: event listeners added by child nodes are now removed when the nodes are closed (redeploy or removal)
+
 ## [1.0.12] - 2026-09-07
 
 ### Changed

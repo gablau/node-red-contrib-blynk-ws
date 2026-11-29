@@ -11,35 +11,35 @@ module.exports = (RED) => {
     if (this.blynkClient) {
       this.blynkClient.registerGenericNode(this, 'table');
 
-      this.blynkClient.on('opened', (n) => {
+      this.blynkClient.subscribe(node, 'opened', (n) => {
         node.status({
           fill: 'yellow',
           shape: 'dot',
           text: RED._('blynk-ws-out-table.status.connecting') + n,
         });
       });
-      this.blynkClient.on('connected', () => {
+      this.blynkClient.subscribe(node, 'connected', () => {
         node.status({
           fill: 'green',
           shape: 'dot',
           text: RED._('blynk-ws-out-table.status.connected') + node.pin,
         });
       });
-      this.blynkClient.on('error', () => {
+      this.blynkClient.subscribe(node, 'error', () => {
         node.status({
           fill: 'red',
           shape: 'ring',
           text: 'blynk-ws-out-table.status.error',
         });
       });
-      this.blynkClient.on('closed', () => {
+      this.blynkClient.subscribe(node, 'closed', () => {
         node.status({
           fill: 'red',
           shape: 'ring',
           text: 'blynk-ws-out-table.status.disconnected',
         });
       });
-      this.blynkClient.on('disabled', () => {
+      this.blynkClient.subscribe(node, 'disabled', () => {
         node.status({
           fill: 'red',
           shape: 'dot',
