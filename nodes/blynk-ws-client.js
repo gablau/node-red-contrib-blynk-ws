@@ -13,8 +13,8 @@ const blynkUtil = require('../libs/blynk-util');
 const blynkLib = require('../libs/blynk-lib');
 
 module.exports = (RED) => {
-  const LIBRARY_VERSION = '1.0.10'; // node-red lib version
-  const LIBRARY_DATE = '2025-01-19'; // node-red lib date
+  const LIBRARY_VERSION = '1.0.13'; // node-red lib version
+  const LIBRARY_DATE = '2026-11-29'; // node-red lib date
 
   const RECONNECT_TIMEOUT_SECONDS = 5; // number of seconds for reconnection when disconnected or socket error
 

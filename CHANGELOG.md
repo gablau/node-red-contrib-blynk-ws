@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.0.13] - 2026-11-29
+
 ### Changed
 
 - Fixed vulnerable dependencies: `ws` updated to 8.23.1 (GHSA-37g9-w4hg-h9qr), dev dependencies `brace-expansion`, `minimatch`, `source-map-js`, `cross-spawn`
@@ -16,6 +18,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Fixed
 
 - `MaxListenersExceededWarning` / memory leak on the client node: event listeners added by child nodes are now removed when the nodes are closed (redeploy or removal)
+- Library version and build date sent to the server were stuck at 1.0.10
 
 ## [1.0.12] - 2026-09-07
 
@@ -345,7 +348,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Heartbeat once 10 seconds
 - Max virtual pin allowed 128
 
-[unreleased]: https://github.com/gablau/node-red-contrib-blynk-ws/compare/1.0.11...HEAD
+[unreleased]: https://github.com/gablau/node-red-contrib-blynk-ws/compare/1.0.13...HEAD
+[1.0.13]: https://github.com/gablau/node-red-contrib-blynk-ws/compare/1.0.12...1.0.13
+[1.0.12]: https://github.com/gablau/node-red-contrib-blynk-ws/compare/1.0.11...1.0.12
 [1.0.11]: https://github.com/gablau/node-red-contrib-blynk-ws/compare/1.0.10...1.0.11
 [1.0.10]: https://github.com/gablau/node-red-contrib-blynk-ws/compare/1.0.9...1.0.10
 [1.0.9]: https://github.com/gablau/node-red-contrib-blynk-ws/compare/1.0.8...1.0.9
